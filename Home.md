@@ -60,3 +60,11 @@ Decode `base64` to string.
 
 #### build(element, btnClass)
 Button builder for safelink.
+- `element` - is the div position for the second button.
+- `btnClass` - is to add class for all safelink button. [`optional`]
+
+Example:
+```javascript
+// All safelink buttons will use class from Bootstrap CSS
+$('#safelinker1').Safelink().build('#safelinker2','btn btn-primary');
+```
