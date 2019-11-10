@@ -34,3 +34,23 @@ Here is the full example to using Safelink jQuery Plugin.
 
 
 ### API
+- [$().Safelink(options)](#safelinkoptions) - Load Safelink plugin class.
+- [Crypto](#crypto)` - Layer to use `base64` outside.
+- [encode(value)](#encodevalue) - Encode string to `base64`.
+- [decode(value)](#decodevalue) - Decode `base64` to string.
+- [build(element, btnClass)](#buildelement-btnclass) - Button builder for safelink.
+
+#### $().Safelink(options)
+ Load Safelink plugin class.
+
+#### Crypto
+Layer to use `base64` outside.
+
+#### encode(value)
+Encode string to `base64`.
+
+#### decode(value)
+Decode `base64` to string.
+
+#### build(element, btnClass)
+Button builder for safelink.
