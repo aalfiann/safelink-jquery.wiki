@@ -18,10 +18,7 @@ Here is the full example to using Safelink jQuery Plugin.
 <script src="https://cdn.jsdelivr.net/npm/safelink-jquery@1.0.0/src/safelink.min.js"></script>
 <script>
   $(document).ready(function(){
-    $('#safelinker1').Safelink({
-      firstButtonText:'Click Here !!!',
-      secondButtonText: 'Get Link !!!'
-    }).build('#safelinker2');
+    $('#safelinker1').Safelink().build('#safelinker2');
   });
 </script>
 </body>
@@ -42,6 +39,15 @@ Here is the full example to using Safelink jQuery Plugin.
 
 #### $().Safelink(options)
  Load Safelink plugin class.
+- `options` - is an object only to change the button text. [`optional`]
+
+Example:
+```javascript
+$('#safelinker1').Safelink({
+      firstButtonText:'Click Here !!!',
+      secondButtonText: 'Get Link !!!'
+}).build('#safelinker2');
+```
 
 #### Crypto
 Layer to use `base64` outside.
