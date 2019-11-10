@@ -18,7 +18,10 @@ Here is the full example to using Safelink jQuery Plugin.
 <script src="https://cdn.jsdelivr.net/npm/safelink-jquery@1.0.0/src/safelink.min.js"></script>
 <script>
   $(document).ready(function(){
-    $('#safelinker1').Safelink().build('#safelinker2');
+    // using timeout to make sure your ads already loaded completely
+    setTimeout(function() {
+      $('#safelinker1').Safelink().build('#safelinker2');
+    },5000);
   });
 </script>
 </body>
