@@ -18,10 +18,10 @@ Here is the full example to using Safelink jQuery Plugin.
 <script src="https://cdn.jsdelivr.net/npm/safelink-jquery@1.0.0/src/safelink.min.js"></script>
 <script>
   $(document).ready(function(){
-    // using timeout to make sure your ads already loaded completely
-    setTimeout(function() {
-      $('#safelinker1').Safelink().build('#safelinker2');
-    },5000);
+    var options = {
+      timer: true
+    };
+    $('#safelinker1').Safelink(options).build('#safelinker2');
   });
 </script>
 </body>
@@ -30,11 +30,12 @@ Here is the full example to using Safelink jQuery Plugin.
 **Note:**
 - Your URL must be having parameter safelink to make this plugin works.  
   example: `https://yourdomain.com?safelink=aHR0cHM6Ly9oZXhvZGVyLmNvbS9wb3N0L2NvbnRhY3Q=`
-- Using `base64` cryptography standard.
+- Using `base64` cryptography standard. So it should be encoded in parameter url.
 
 
 ### API
 - [$().Safelink(options)](#safelinkoptions) - Load Safelink plugin class.
+- [options](#options) - Options for safelink configuration.
 - [Crypto](#crypto) - Layer to use `base64` outside.
 - [encode(value)](#encodevalue) - Encode string to `base64`.
 - [decode(value)](#decodevalue) - Decode `base64` to string.
@@ -42,15 +43,33 @@ Here is the full example to using Safelink jQuery Plugin.
 
 #### $().Safelink(options)
  Load Safelink plugin class.
-- `options` - is an object only to change the button text. [`optional`]
+- `options` - is an configuration. [`optional`]
 
-Example:
+Example default options:
 ```javascript
 $('#safelinker1').Safelink({
-      firstButtonText:'Click Here !!!',
-      secondButtonText: 'Get Link !!!'
+    encoded:'',
+    paramName: 'safelink',
+    timer: false,
+    timer_first: 8,
+    timer_second: 8,
+    firstTimerText: 'Loading safelink:',
+    secondTimerText: 'Scanning the link:',
+    firstButtonText: 'Click Here !!!',
+    secondButtonText: 'Get Link !!!'
 }).build('#safelinker2');
 ```
+
+#### options
+- `encoded` : is the base64 hash. If you put at here, script will not looking from parameter url.
+- `paramName` : is the parameter url name for base64. Default value is `safelink`.
+- `timer` : is to make button wait for a second.
+- `timer_first` : is to set how long to wait before first button appear.
+- `timer_second` : is to set how long to wait before second button appear.
+- `firstTimerText` : is to show the text to user while waiting the first button to appear.
+- `secondTimerText` : is to show the text to user while waiting the second button to appear.
+- `firstButtonText` : is to show the first button text.
+- `secondButtonText` : is to show the second button text.
 
 #### Crypto
 Layer to use `base64` outside.
