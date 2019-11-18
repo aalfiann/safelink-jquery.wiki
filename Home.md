@@ -15,7 +15,7 @@ Here is the full example to using Safelink jQuery Plugin.
 <p>Here is could be paragraph of your site.</p>
 <!-- Put position for second button -->
 <div id="safelinker2"></div>
-<script src="https://cdn.jsdelivr.net/npm/safelink-jquery@1.0.0/src/safelink.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/safelink-jquery@1.1.0/src/safelink.min.js"></script>
 <script>
   $(document).ready(function(){
     var options = {
